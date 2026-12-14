@@ -102,7 +102,7 @@ const QS=[
  o:[["Lunas penuh",2],["Dicicil sesuai jadwal, tidak pernah telat",1],["Hanya bayar minimum, atau pernah telat",0,1]],
  z:"Tagihan hanya dibayar minimum atau pernah telat, jadi bunga dan denda terus bertambah.",w:"Tagihan dicicil, jadi bunga tetap jalan."},
 {k:"limit",sec:"U",n:"Limit berputar",t:"Setelah tagihan lunas dan limit kembali terbuka, apa yang biasanya kamu lakukan dengan limit itu?",
- o:[["Tidak dipakai lagi, atau hanya untuk belanja terencana yang bisa lunas penuh bulan depan",2],["Kadang dipakai lagi untuk keinginan, tapi masih bisa lunas penuh bulan depan",1],["Hampir selalu dipakai lagi karena gaji habis untuk bayar cicilan dan tagihan, jadi limit terus berputar",0,1]],
+ o:[["Tidak dipakai lagi, atau hanya untuk belanja terencana yang langsung lunas bulan depan",2],["Kadang dipakai lagi untuk keinginan, tapi bulan depan masih bisa lunas",1],["Hampir selalu dipakai lagi karena gaji sudah habis untuk bayar cicilan",0,1]],
  z:"Limit yang baru terbuka hampir selalu dipakai lagi karena gaji habis untuk cicilan, jadi utang terus berputar.",w:"Limit yang terbuka kembali kadang dipakai lagi untuk keinginan."},
 /* cabang N: tidak pernah memakai */
 {k:"menipis",sec:"N",n:"Saat uang menipis",t:"Kalau uangmu menipis sebelum gajian, apa yang biasanya kamu lakukan?",
@@ -112,11 +112,11 @@ const QS=[
  o:[["Menabung dulu sampai cukup, lalu beli tunai",2],["Cicilan resmi (leasing atau kredit) yang sudah saya hitung sanggup dibayar dari gaji",1],["Beli dulu dengan cicilan atau pinjaman, urusan bayar dipikirkan nanti",0,1]],
  z:"Barang mahal dibeli dengan cicilan atau pinjaman tanpa menghitung kemampuan bayar.",w:"Barang mahal dibeli dengan cicilan yang sudah dihitung sanggup dibayar dari gaji."},
 /* pertanyaan bersama */
-{k:"gali",n:"Gali lubang tutup lubang",t:"Dalam 6 bulan terakhir, pernahkah kamu meminjam (paylater, pinjol, tarik tunai kartu kredit, atau pinjam ke orang) untuk membayar cicilan atau tagihan lain?",
+{k:"gali",n:"Gali lubang tutup lubang",t:"Dalam 6 bulan terakhir, pernahkah kamu meminjam untuk membayar cicilan atau tagihan lain? Pinjamannya bisa dari paylater, pinjol, kartu kredit, atau orang lain.",
  o:[["Tidak pernah",2],["Sekali atau dua kali",1],["Cukup sering",0,1]],
  z:"Kamu meminjam untuk membayar cicilan lain (gali lubang tutup lubang).",w:"Pernah meminjam untuk membayar cicilan lain."},
-{k:"diskon",n:"Belanja saat diskon",t:"Ada barang yang kamu mau sedang diskon besar hari ini, padahal tidak ada di rencana. Apa yang paling mungkin kamu lakukan?",
- o:[["Tunggu 1 sampai 2 hari. Kalau masih mau dan uang tunainya ada, baru beli",2],["Langsung beli kalau uang tunainya ada",1],["Beli pakai paylater atau cicilan 0% karena bayar per bulannya terasa ringan",0]],
+{k:"diskon",n:"Belanja saat diskon",t:"Ada barang yang kamu mau sedang diskon besar, padahal tidak ada di rencana. Apa yang paling mungkin kamu lakukan?",
+ o:[["Tunggu 1 sampai 2 hari dulu. Kalau masih mau dan uangnya ada, baru beli",2],["Langsung beli kalau uangnya ada",1],["Beli pakai paylater atau cicilan 0% karena bayarnya terasa ringan",0]],
  z:"Barang promo dibeli dengan cicilan karena terasa ringan.",w:"Belanja yang tidak direncanakan dibayar tunai tanpa dipikir dulu."},
 {k:"rusak",n:"Kebutuhan mendadak",t:"Kendaraan atau HP yang kamu pakai untuk bekerja tiba-tiba rusak. Biaya perbaikannya sebesar satu kali gaji. Uangnya kemungkinan besar dari mana?",
  o:[["Dana darurat atau tabungan yang memang disiapkan untuk itu",2],["Tabungan untuk tujuan lain, atau pinjam ke keluarga atau teman",1],["Paylater, pinjol, atau kartu kredit",0,1]],
@@ -191,8 +191,8 @@ function fieldset(name,legend,hint,opts,dis){
     opts.map(([txt,val])=>`<label><input type="radio" name="${name}" value="${val}" required${dis?" disabled":""}><span>${txt}</span></label>`).join("")+`</fieldset>`;
 }
 function build(){
-  let h=fieldset("self","Menurutmu, bagaimana kondisi keuanganmu saat ini?","Jawab spontan.",
-    [["Masih rentan",0],["Mulai baik, tapi masih ada yang perlu diperbaiki",1],["Cukup sehat",2]]);
+  let h=fieldset("self","Secara keseluruhan, bagaimana kamu menilai kondisi keuanganmu saat ini?","Jawab spontan.",
+    [["Kurang baik",0],["Cukup baik (sedang)",1],["Baik",2]]);
   let open=null;
   QS.forEach(q=>{
     if((q.sec||null)!==open){
@@ -245,7 +245,7 @@ form.addEventListener("submit",e=>{
     `<div class="eyebrow">HASIL SURVEI</div>`+
     `<h2>${t.c}: ${t.en}</h2><p>${t.s}</p>`+
     `<p class="muted" style="color:inherit;opacity:.85">Warna ditentukan dari pola kebiasaanmu, bukan dari jumlah poin: ${r.why}</p>`+
-    `<div class="cmp"><div><small>Tebakan awalmu</small><b>${["Masih rentan","Mulai baik","Cukup sehat"][self]}</b></div><div><small>Warna dari kebiasaanmu</small><b>${t.c[0]+t.c.slice(1).toLowerCase()}</b></div></div>`+
+    `<div class="cmp"><div><small>Tebakan awalmu</small><b>${["Kurang baik","Cukup baik","Baik"][self]}</b></div><div><small>Warna dari kebiasaanmu</small><b>${t.c[0]+t.c.slice(1).toLowerCase()}</b></div></div>`+
     `<p>${gap}</p>`+
     `<h3>Peta kebiasaanmu</h3><ul class="chips">${chips}</ul>`+
     (zs?`<h3>Perlu perhatian</h3><ul class="list">${zs}</ul>`:"")+
