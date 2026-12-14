@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Survei Kebiasaan Keuangan</title>
+<meta name="claude:search" content="Survei kebiasaan keuangan pribadi berbahasa Indonesia tentang arus kas, paylater, kartu kredit, cicilan, dan dana darurat. Pengguna memilih jawaban, lalu melihat hasil warna (merah, kuning, hijau) dan perbandingannya dengan tebakan awalnya. Tampilan biru bersih dan nyaman di ponsel.">
+<style>
+/* layout: satu kolom, kartu pertanyaan bertumpuk, kartu hasil muncul di bawah */
+:root{
+  color-scheme:light;
+  --bg:#eff6fc; --card:#ffffff; --ink:#10254d; --muted:#52647b; --line:#dbe7f2;
+  --blue:#066ac1; --blue-d:#064d9d; --sel:#e6f3ff; --selb:#0879cd;
+  --r-bg:#fde9e9; --r-fg:#8e2026; --y-bg:#fff4ce; --y-fg:#745500; --g-bg:#e1f5e8; --g-fg:#146436;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font)}
+main{max-width:720px;margin:auto;padding:24px 16px 40px}
+header{background:linear-gradient(135deg,#064d9d,#0b8cdb);color:#fff;padding:26px;border-radius:20px;margin-bottom:18px}
+.eyebrow{letter-spacing:1.5px;font-weight:700;font-size:13px}
+h1{font-size:30px;line-height:1.15;margin:10px 0;text-wrap:balance}
+h1 span{color:#bfe3ff}
+header p{margin:8px 0}
+.muted{color:var(--muted);font-size:13px}
+progress{width:100%;height:10px;accent-color:var(--selb)}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:16px;margin:0 0 14px;padding:16px;min-width:0}
+legend{float:left;width:100%;padding:0;margin:0 0 10px;font-weight:700;line-height:1.4}
+legend+*{clear:both}
+.hint{margin:0 0 4px;color:var(--muted);font-size:14px}
+label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;cursor:pointer}
+label:has(input:checked){background:var(--sel);border-color:var(--selb)}
+label:focus-within{outline:3px solid #7ab8ee;outline-offset:1px}
+input[type=radio]{accent-color:var(--selb);margin-top:5px;flex-shrink:0}
+.actions{display:grid;gap:6px;margin-top:6px}
+button{font:inherit;font-weight:700;border:none;border-radius:12px;padding:14px 20px;cursor:pointer;background:var(--blue);color:#fff;width:100%}
+button:focus-visible{outline:3px solid #7ab8ee;outline-offset:2px}
+button.secondary{color:#07599e;background:#fff;border:1px solid #c3d9ed}
+.result{border-radius:18px;padding:22px;margin-top:18px;border:1px solid var(--line);background:var(--card)}
+.result h2{margin:6px 0 4px;font-size:25px;line-height:1.2;text-wrap:balance}
+.result h3{margin:18px 0 6px;font-size:16px}
+.result p{margin:6px 0}
+.r0{background:var(--r-bg);color:var(--r-fg);border-color:#f3c3c5}
+.r1{background:var(--y-bg);color:var(--y-fg);border-color:#ecd790}
+.r2{background:var(--g-bg);color:var(--g-fg);border-color:#a9dcba}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 6px}
+.cmp div{background:rgba(255,255,255,.65);border-radius:12px;padding:10px 12px}
+.cmp b{display:block;font-size:20px}
+.cmp small{font-size:12px;opacity:.85}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:8px 0;list-style:none}
+.chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.75);border-radius:999px;padding:4px 12px 4px 5px;font-size:13px}
+.dot{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff}
+.d2{background:#1b8a4b}.d1{background:#b98300}.d0{background:#c8323a}
+ul.list{margin:6px 0;padding-left:20px}
+ul.list li{margin:4px 0}
+.note{border-top:1px solid currentColor;margin-top:14px;padding-top:10px;font-size:15px}
+.sec{margin:22px 0 4px}.sec>h2{font-size:18px;line-height:1.3;margin:0 0 10px;color:var(--blue-d)}
+[hidden]{display:none!important}
+@media (max-width:420px){.cmp{grid-template-columns:1fr}h1{font-size:26px}}
+@media print{button{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">SEMINAR FINANCIAL LITERACY</div>
+  <h1>Survei Kebiasaan Keuangan</h1>
+  <p>Jawab sesuai yang benar-benar kamu lakukan dalam 6 bulan terakhir, bukan yang kamu inginkan.</p>
+</header>
+
+<p class="muted" id="progressText">0 pertanyaan terjawab</p>
+<progress id="progress" value="0" max="1"></progress>
+<form id="quiz" style="margin-top:14px"></form>
+<section id="result" class="result" hidden aria-live="polite" tabindex="-1"></section>
+<p class="muted" id="privacy">Survei edukatif untuk bahan diskusi, bukan penilaian kinerja peserta. Form ini tidak meminta nama atau data pribadi. Jawaban diproses di perangkat ini, tidak dikirim atau disimpan oleh form.</p>
+</main>
+
+<script>
+//DATA-START
+const QS=[
+{k:"kas",n:"Arus kas",t:"Dalam 6 bulan terakhir, berapa kali uangmu habis atau hampir habis sebelum gajian berikutnya?",
+ o:[["Tidak pernah, selalu ada sisa",2],["1 sampai 2 kali",1],["3 kali atau lebih (hampir tiap bulan)",0]],
+ z:"Uang sering habis sebelum gajian.",w:"Kadang uang habis sebelum gajian."},
+{k:"nabung",n:"Menabung",t:"Saat gajian masuk, apa yang biasanya kamu lakukan lebih dulu?",
+ o:[["Langsung menyisihkan sebagian ke tabungan atau investasi",2],["Bayar tagihan dan cicilan dulu, menabung kalau ada sisa",1],["Habis untuk tagihan dan kebutuhan, hampir tidak ada sisa",0]],
+ z:"Tidak ada uang yang disisihkan di awal bulan.",w:"Menabung masih menunggu sisa. Coba sisihkan di awal gajian, walau sedikit."},
+{k:"cicilan",n:"Beban cicilan",t:"Jumlahkan semua cicilan dan tagihan bulanan: kendaraan, KPR, kredit HP atau elektronik, paylater, pinjol, dan kartu kredit yang tidak langsung kamu lunasi penuh. Tagihan kartu kredit yang selalu kamu lunasi penuh tidak perlu dihitung. Kira-kira berapa persen dari gajimu?",
+ o:[["Tidak ada cicilan",2],["Kurang dari 20%",2],["20% sampai 35%",1],["Lebih dari 35%",0,1],["Belum pernah menghitung",1]],
+ z:"Cicilan dan tagihan memakai lebih dari 35% gaji.",w:"Cicilan memakai 20% sampai 35% gaji, atau belum pernah dihitung."},
+{k:"porsi",n:"Porsi pengeluaran",t:"Dalam 6 bulan terakhir, kira-kira berapa persen penghasilanmu habis tiap bulan untuk kebutuhan, gaya hidup, dan cicilan? (tidak termasuk tabungan dan investasi)",
+ o:[["Kurang dari 80%",2],["80% sampai 95%",1],["Lebih dari 95%, atau kadang lebih besar dari penghasilan",0],["Belum pernah menghitung",1]],
+ z:"Hampir semua penghasilan habis, nyaris tidak ada ruang untuk menabung.",w:"Pengeluaran memakai 80% sampai 95% penghasilan, atau belum pernah dihitung."},
+{k:"pakai",s:true,t:"Dalam 6 bulan terakhir, apakah kamu pernah memakai paylater (di toko online atau dompet digital), kartu kredit, cicilan 0%, atau pinjaman online?",
+ ns:true,o:[["Ya, pernah memakai salah satunya"],["Tidak pernah sama sekali"]]},
+/* cabang U: pernah memakai paylater / kartu kredit */
+{k:"fungsi",sec:"U",n:"Fungsi paylater",t:"Paylater, kartu kredit, atau pinjaman online paling sering kamu pakai untuk apa?",
+ o:[["Belanja yang sudah direncanakan, atau ambil promo dan cashback, lalu langsung dilunasi penuh",2],["Belanja keinginan atau promo, lalu dicicil karena cicilannya terasa ringan",1],["Menutup kebutuhan harian atau tagihan saat uang sudah habis",0,1]],
+ z:"Paylater, kartu kredit, atau pinjol dipakai untuk menutup kebutuhan harian.",w:"Paylater dipakai untuk keinginan karena cicilannya terasa ringan."},
+{k:"bayar",sec:"U",n:"Bayar tagihan",t:"Tagihan paylater atau kartu kredit bulan lalu, kamu bayar bagaimana?",
+ o:[["Lunas penuh",2],["Dicicil sesuai jadwal, tidak pernah telat",1],["Hanya bayar minimum, atau pernah telat",0,1]],
+ z:"Tagihan hanya dibayar minimum atau pernah telat, jadi bunga dan denda terus bertambah.",w:"Tagihan dicicil, jadi bunga tetap jalan."},
+{k:"limit",sec:"U",n:"Limit berputar",t:"Setelah tagihan lunas dan limit kembali terbuka, apa yang biasanya kamu lakukan dengan limit itu?",
+ o:[["Tidak dipakai lagi, atau hanya untuk belanja terencana yang bisa lunas penuh bulan depan",2],["Kadang dipakai lagi untuk keinginan, tapi masih bisa lunas penuh bulan depan",1],["Hampir selalu dipakai lagi karena gaji habis untuk bayar cicilan dan tagihan, jadi limit terus berputar",0,1]],
+ z:"Limit yang baru terbuka hampir selalu dipakai lagi karena gaji habis untuk cicilan, jadi utang terus berputar.",w:"Limit yang terbuka kembali kadang dipakai lagi untuk keinginan."},
+/* cabang N: tidak pernah memakai */
+{k:"menipis",sec:"N",n:"Saat uang menipis",t:"Kalau uangmu menipis sebelum gajian, apa yang biasanya kamu lakukan?",
+ o:[["Pakai dana darurat atau tabungan cadangan, lalu diisi lagi",2],["Hemat atau tunda pengeluaran sampai gajian",1],["Pinjam ke keluarga, teman, atau kasbon",0,1]],
+ z:"Saat uang menipis, kamu meminjam ke orang lain atau kasbon.",w:"Saat uang menipis, kebutuhan ditunda atau ditekan sampai gajian."},
+{k:"beli",sec:"N",n:"Beli barang mahal",t:"Kalau ingin membeli barang mahal (HP, motor, elektronik), biasanya kamu membelinya dengan cara apa?",
+ o:[["Menabung dulu sampai cukup, lalu beli tunai",2],["Cicilan resmi (leasing atau kredit) yang sudah saya hitung sanggup dibayar dari gaji",1],["Beli dulu dengan cicilan atau pinjaman, urusan bayar dipikirkan nanti",0,1]],
+ z:"Barang mahal dibeli dengan cicilan atau pinjaman tanpa menghitung kemampuan bayar.",w:"Barang mahal dibeli dengan cicilan yang sudah dihitung sanggup dibayar dari gaji."},
+/* pertanyaan bersama */
+{k:"gali",n:"Gali lubang tutup lubang",t:"Dalam 6 bulan terakhir, pernahkah kamu meminjam (paylater, pinjol, tarik tunai kartu kredit, atau pinjam ke orang) untuk membayar cicilan atau tagihan lain?",
+ o:[["Tidak pernah",2],["Sekali atau dua kali",1],["Cukup sering",0,1]],
+ z:"Kamu meminjam untuk membayar cicilan lain (gali lubang tutup lubang).",w:"Pernah meminjam untuk membayar cicilan lain."},
+{k:"diskon",n:"Belanja saat diskon",t:"Ada barang yang kamu mau sedang diskon besar hari ini, padahal tidak ada di rencana. Apa yang paling mungkin kamu lakukan?",
+ o:[["Tunggu 1 sampai 2 hari. Kalau masih mau dan uang tunainya ada, baru beli",2],["Langsung beli kalau uang tunainya ada",1],["Beli pakai paylater atau cicilan 0% karena bayar per bulannya terasa ringan",0]],
+ z:"Barang promo dibeli dengan cicilan karena terasa ringan.",w:"Belanja yang tidak direncanakan dibayar tunai tanpa dipikir dulu."},
+{k:"rusak",n:"Kebutuhan mendadak",t:"Kendaraan atau HP yang kamu pakai untuk bekerja tiba-tiba rusak. Biaya perbaikannya sebesar satu kali gaji. Uangnya kemungkinan besar dari mana?",
+ o:[["Dana darurat atau tabungan yang memang disiapkan untuk itu",2],["Tabungan untuk tujuan lain, atau pinjam ke keluarga atau teman",1],["Paylater, pinjol, atau kartu kredit",0,1]],
+ z:"Kebutuhan mendadak ditutup dengan paylater atau pinjaman.",w:"Kebutuhan mendadak memakai uang yang disiapkan untuk tujuan lain."},
+{k:"darurat",n:"Dana darurat",t:"Kalau penghasilanmu berhenti, uang tunai dan tabungan yang bisa kamu pakai (tanpa menjual aset atau berutang) cukup untuk berapa bulan pengeluaran?",
+ o:[["6 bulan atau lebih",2],["3 sampai kurang dari 6 bulan",2],["1 sampai kurang dari 3 bulan",1],["Kurang dari 1 bulan, atau belum ada",0]],
+ z:"Dana darurat kurang dari 1 bulan pengeluaran.",w:"Dana darurat baru cukup untuk 1 sampai 3 bulan pengeluaran."},
+{k:"tahunan",n:"Pengeluaran tahunan",t:"Pengeluaran yang datang setahun sekali atau beberapa kali setahun (pajak kendaraan, perpanjangan asuransi, uang sekolah, Lebaran, mudik), biasanya dibayar dari mana?",
+ o:[["Dari uang yang disisihkan sedikit demi sedikit tiap bulan",2],["Dari gaji bulan itu, jadi bulan tersebut terasa berat",1],["Dari paylater, kartu kredit, atau pinjaman",0,1]],
+ z:"Pengeluaran tahunan dibayar dengan paylater atau pinjaman.",w:"Pengeluaran tahunan dibayar dari gaji bulan itu, belum disiapkan sebelumnya."},
+{k:"thr",n:"THR dan bonus",t:"Saat menerima THR, bonus, atau uang tambahan, biasanya uang itu dipakai untuk apa?",
+ o:[["Sebagian besar langsung diatur: bayar utang, tambah dana darurat, atau untuk tujuan jangka panjang",2],["Dibagi: sebagian ditabung atau untuk keluarga, sebagian untuk keinginan yang lama ditunda",1],["Habis cepat untuk belanja, atau terpakai untuk menutup cicilan dan tagihan",0]],
+ z:"THR atau bonus cepat habis tanpa direncanakan.",w:"THR atau bonus dibagi, tapi belum sepenuhnya dipakai untuk memperkuat keuanganmu."},
+{k:"makan",n:"Bayar demi gengsi",t:"Kamu makan di luar bersama pasangan, dan tagihannya lebih besar dari rencana. Siapa yang biasanya membayar, dan uangnya dari mana?",
+ h:"Kalau belum punya pasangan, bayangkan makan bersama gebetan atau teman dekat.",
+ o:[["Bayar sendiri-sendiri sesuai pesanan masing-masing",2],["Dibagi atau gantian sesuai kemampuan, dan saya memilih tempat yang sesuai anggaran",2],["Saya yang bayar walau melebihi anggaran, diambil dari jatah bulan itu jadi kebutuhan lain berkurang",1],["Saya yang bayar demi menjaga gengsi, pakai paylater atau kartu kredit karena uang tunai tidak cukup",0,1]],
+ z:"Membayar tagihan makan bersama demi gengsi dengan paylater atau kartu kredit.",w:"Membayar tagihan makan bersama sampai melewati anggaran, jatah kebutuhan lain berkurang."},
+{k:"tempat",n:"Simpanan dana darurat",t:"Dana daruratmu disimpan di mana, dan secepat apa bisa dipakai?",
+ o:[["Di rekening atau produk terpisah dari uang harian, dan bisa cair dalam 1 hari (tabungan, deposito, reksa dana pasar uang)",2],["Bercampur dengan rekening harian, atau berupa aset yang harus dijual dulu (emas, kendaraan, saham)",1],["Belum ada dana khusus. Kalau butuh uang mendadak, saya andalkan limit kartu atau pinjaman",0]],
+ z:"Belum ada dana darurat yang terpisah. Kebutuhan mendadak mengandalkan limit kartu atau pinjaman.",w:"Dana darurat bercampur dengan uang harian atau sulit dicairkan cepat."},
+{k:"jaga",n:"Menjaga dana darurat",t:"Dalam 12 bulan terakhir, apa yang terjadi dengan dana daruratmu?",
+ o:[["Masih utuh untuk keadaan darurat, atau sudah terpakai untuk darurat lalu saya isi lagi",2],["Pernah terpakai untuk keinginan (liburan, gadget, belanja) dan belum sepenuhnya diganti",1],["Belum punya dana darurat, jadi tidak ada yang dijaga",0]],
+ z:"Belum punya dana darurat yang bisa dijaga.",w:"Dana darurat pernah terpakai untuk keinginan dan belum sepenuhnya diganti."}
+];
+const SELF=["Merah","Kuning","Hijau"];
+const SECS={U:"Penggunaan Paylater dan Kartu Kredit",N:"Kebutuhan Mendadak dan Belanja Besar"};
+function visibleQs(path){return QS.filter(q=>!q.s&&(!q.sec||q.sec===path))}
+// vals: {kunci: indeks pilihan}; path: "U" (pernah pakai paylater/kartu kredit) atau "N"
+function evaluate(vals,path){
+  const vq=visibleQs(path), A={}, items=[];
+  let debt=0;
+  vq.forEach(q=>{const o=q.o[vals[q.k]];A[q.k]=o[1];if(o[2])debt++;items.push({q,s:o[1]})});
+  const a=items.map(x=>x.s), n=a.length;
+  const zeros=a.filter(x=>x===0).length, twos=a.filter(x=>x===2).length;
+  const cz=["darurat","tempat","jaga"].filter(k=>A[k]===0).length; // tiga pertanyaan dana darurat dihitung satu sebagai angka nol
+  const zerosAdj=zeros-Math.max(0,cz-1);
+  let k=1, why="masih ada kebiasaan yang belum konsisten.";
+  if(A.gali===0||debt>=2||zerosAdj>=4||(A.kas===0&&A.cicilan===0&&A.darurat===0)){
+    k=0;
+    why=A.gali===0?"kamu meminjam untuk membayar cicilan lain."
+      :debt>=2?"ada dua atau lebih kebiasaan utang yang berisiko."
+      :(A.kas===0&&A.cicilan===0&&A.darurat===0)?"arus kas, cicilan, dan dana darurat sama-sama bermasalah."
+      :"banyak kebiasaan yang perlu dibenahi.";
+  } else if(zeros===0&&twos>=Math.ceil(n*2/3)&&A.gali===2){
+    k=2; why="tidak ada kebiasaan berisiko dan sebagian besar sudah sehat.";
+  } else if(zeros>0){
+    why="masih ada kebiasaan berisiko, walau sebagian lain sudah sehat.";
+  }
+  const notes=[];
+  if(A.limit===0&&A.bayar===2)notes.push("Tagihanmu terlihat lunas, tapi limit yang terbuka langsung dipakai lagi. Lunasnya hanya sementara karena utang berputar kembali.");
+  if(A.limit===0&&A.kas===2)notes.push("Kamu bilang uang tidak pernah menipis, tapi limit paylater dipakai lagi karena gaji habis untuk cicilan. Cek lagi arus kas bulananmu.");
+  if(A.nabung===2&&A.thr===0)notes.push("Kamu sudah rutin menabung di awal gajian, tapi THR dan bonus cepat habis. Coba terapkan kebiasaan yang sama untuk uang tambahan.");
+  if(A.darurat===2&&(A.tempat===0||A.jaga===0))notes.push("Kamu bilang dana darurat sudah 3 bulan atau lebih, tapi di pertanyaan lain kamu belum punya dana khusus yang terpisah. Cek lagi: yang kamu hitung itu dana darurat, atau tabungan harian dan limit kartu?");
+  if(A.darurat===2&&A.rusak===0)notes.push("Kamu bilang dana darurat cukup, tapi saat ada kejadian mendadak kamu pilih paylater atau pinjaman. Cek apakah dana daruratmu benar-benar terpisah dan bisa cair cepat.");
+  if(A.bayar===2&&A.gali===0)notes.push("Tagihanmu terlihat lunas, tapi sebagian dibayar dari pinjaman lain. Itu hanya menunda masalah, belum menyelesaikannya.");
+  if(A.kas===2&&A.fungsi===0)notes.push("Uangmu tidak pernah menipis, tapi paylater dipakai untuk kebutuhan harian. Bisa jadi uangmu terlihat cukup karena sebagian kebutuhan dibayar pakai paylater.");
+  if(A.kas===2&&A.porsi===0)notes.push("Kamu bilang uang tidak pernah menipis, tapi hampir seluruh penghasilan habis. Ruang gerakmu sangat tipis, jadi satu kejadian tak terduga bisa langsung mengubah keadaan.");
+  if(A.nabung===2&&A.porsi===0)notes.push("Kamu menabung di awal gajian, tapi pengeluaran hampir menghabiskan penghasilan. Cek lagi apakah tabunganmu benar-benar bertambah, atau terambil lagi di tengah bulan.");
+  return {items,a,k,why,debt,zeros,twos,notes};
+}
+//DATA-END
+
+const form=document.getElementById("quiz"), result=document.getElementById("result");
+const T=[
+ {c:"MERAH",en:"Rentan",s:"Keuanganmu masih rentan dan perlu segera diperhatikan.",f:"Rapikan dulu fondasinya: atur pengeluaran, kurangi utang, dan mulai kumpulkan dana darurat.",n:"Langkah pertama: tulis semua cicilan dan tagihan dalam satu daftar, lalu lunasi dulu yang bunganya paling tinggi. Tahan dulu pinjaman atau paylater baru sampai tagihan terkendali."},
+ {c:"KUNING",en:"Mulai membaik",s:"Sudah mulai baik, tapi masih ada bagian yang perlu diperkuat.",f:"Tambah tabungan, lengkapi asuransi (proteksi), dan mulai investasi sesuai tujuanmu.",n:"Langkah pertama: sisihkan tabungan di awal gajian walau sedikit, lunasi tagihan paylater atau kartu kredit secara penuh, dan lengkapi dana darurat sampai minimal 3 bulan."},
+ {c:"HIJAU",en:"Stabil",s:"Fondasi keuanganmu relatif sehat dan lebih siap menghadapi risiko.",f:"Tingkatkan investasi, tinjau tujuan jangka panjang, dan siapkan dana pensiun.",n:"Langkah pertama: pertahankan kebiasaan ini, lalu tiap tahun cek lagi tujuan jangka panjang dan apakah proteksimu sudah cukup."}
+];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function fieldset(name,legend,hint,opts,dis){
+  return `<fieldset><legend>${legend}</legend>${hint?`<p class="hint">${hint}</p>`:""}`+
+    opts.map(([txt,val])=>`<label><input type="radio" name="${name}" value="${val}" required${dis?" disabled":""}><span>${txt}</span></label>`).join("")+`</fieldset>`;
+}
+function build(){
+  let h=fieldset("self","Menurutmu, bagaimana kondisi keuanganmu saat ini?","Jawab spontan.",
+    [["Masih rentan",0],["Mulai baik, tapi masih ada yang perlu diperbaiki",1],["Cukup sehat",2]]);
+  let open=null;
+  QS.forEach(q=>{
+    if((q.sec||null)!==open){
+      if(open)h+=`</section>`;
+      open=q.sec||null;
+      if(open)h+=`<section class="sec" data-sec="${open}" hidden><h2>${SECS[open]}</h2>`;
+    }
+    const base=q.o.map((o,j)=>[o[0],j]);
+    h+=fieldset("q_"+q.k,q.t,q.h||"",q.ns?base:shuffle(base),!!q.sec);
+  });
+  if(open)h+=`</section>`;
+  h+=`<div class="actions"><button type="submit">Kirim dan Lihat Hasil</button><button type="button" class="secondary" id="resetBtn">Isi Ulang</button></div>`;
+  form.innerHTML=h;
+  result.hidden=true;
+  sync();
+}
+function currentPath(){const v=form.elements.q_pakai&&form.elements.q_pakai.value;return v==="0"?"U":v==="1"?"N":null}
+// tampilkan cabang yang sesuai, nonaktifkan yang lain agar tidak wajib diisi
+function sync(){
+  const p=currentPath();
+  form.querySelectorAll("section[data-sec]").forEach(s=>{
+    const on=s.dataset.sec===p;
+    s.hidden=!on;
+    s.querySelectorAll("input").forEach(i=>{i.disabled=!on});
+  });
+  const total=[...form.querySelectorAll("fieldset")].filter(f=>!f.closest("[hidden]")).length;
+  const n=form.querySelectorAll("input:checked:not(:disabled)").length;
+  document.getElementById("progress").max=total;
+  document.getElementById("progress").value=n;
+  document.getElementById("progressText").textContent=n+" dari "+total+" pertanyaan terjawab";
+}
+form.addEventListener("change",()=>{sync();result.hidden=true});
+form.addEventListener("click",e=>{if(e.target.id==="resetBtn"){build();window.scrollTo({top:0})}});
+form.addEventListener("submit",e=>{
+  e.preventDefault();
+  const self=Number(form.elements.self.value), path=currentPath();
+  const vals={};
+  visibleQs(path).forEach(q=>{vals[q.k]=Number(form.elements["q_"+q.k].value)});
+  const r=evaluate(vals,path), t=T[r.k];
+  const zs=r.items.map(x=>x.s===0?`<li>${x.q.z}</li>`:"").join("");
+  const ws=r.items.map(x=>x.s===1?`<li>${x.q.w}</li>`:"").join("");
+  const glyph=["!","–","✓"], lab=["perlu perhatian","bisa diperkuat","sehat"];
+  const chips=r.items.map(x=>`<li class="chip" aria-label="${x.q.n}: ${lab[x.s]}"><span class="dot d${x.s}" aria-hidden="true">${glyph[x.s]}</span>${x.q.n}</li>`).join("");
+  let gap;
+  if(self===r.k) gap="Tebakanmu sejalan dengan kebiasaanmu.";
+  else if(self>r.k) gap="Kamu menilai dirimu lebih sehat daripada kebiasaanmu. Ini wajar, karena kita sering menilai dari besar penghasilan dan niat, bukan dari kebiasaan bulanan. Pakai daftar di bawah sebagai titik mulai.";
+  else gap="Kebiasaanmu lebih baik daripada penilaianmu sendiri. Mungkin kamu terlalu keras pada diri sendiri, atau ada satu hal yang terasa berat.";
+  result.className="result r"+r.k;
+  result.innerHTML=
+    `<div class="eyebrow">HASIL SURVEI</div>`+
+    `<h2>${t.c}: ${t.en}</h2><p>${t.s}</p>`+
+    `<p class="muted" style="color:inherit;opacity:.85">Warna ditentukan dari pola kebiasaanmu, bukan dari jumlah poin: ${r.why}</p>`+
+    `<div class="cmp"><div><small>Tebakan awalmu</small><b>${["Masih rentan","Mulai baik","Cukup sehat"][self]}</b></div><div><small>Warna dari kebiasaanmu</small><b>${t.c[0]+t.c.slice(1).toLowerCase()}</b></div></div>`+
+    `<p>${gap}</p>`+
+    `<h3>Peta kebiasaanmu</h3><ul class="chips">${chips}</ul>`+
+    (zs?`<h3>Perlu perhatian</h3><ul class="list">${zs}</ul>`:"")+
+    (ws?`<h3>Bisa diperkuat</h3><ul class="list">${ws}</ul>`:"")+
+    (r.notes.length?`<h3>Yang perlu dicek lagi</h3><ul class="list">${r.notes.map(n=>`<li>${n}</li>`).join("")}</ul>`:"")+
+    `<h3>Fokus utamamu</h3><p>${t.f}</p><p>${t.n}</p>`+
+    `<p class="note">Yang terpenting bukan warnanya, tapi langkah yang kamu ambil setelah tahu hasilnya.</p>`+
+    `<p class="muted" style="color:inherit;opacity:.85">Warna ini hanya penyederhanaan untuk bahan diskusi, bukan alat ukur resmi dan bukan penilaian kinerja.</p>`+
+    `<p class="muted" id="rekapStatus" role="status" style="color:inherit;opacity:.85;margin-top:10px"></p>`;
+  result.hidden=false;
+  sendRekap(r.k);
+  result.focus();
+  result.scrollIntoView({behavior:"smooth",block:"start"});
+});
+/* Rekap panitia: aktif hanya jika form dibuka dari server rekap (server.py). Yang dikirim hanya warna hasil. */
+let REKAP=false;
+const CID=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():(Math.random().toString(36).slice(2)+Date.now().toString(36));
+function sendRekap(k){
+  if(!REKAP)return;
+  const el=document.getElementById("rekapStatus");
+  fetch("/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:CID,k:k})})
+    .then(res=>{if(!res.ok)throw new Error("gagal");if(el)el.textContent="Warna hasilmu sudah tercatat anonim di rekap panitia."})
+    .catch(()=>{if(el)el.textContent="Warna hasilmu belum tercatat di rekap panitia karena koneksi terputus. Tekan Kirim dan Lihat Hasil sekali lagi."});
+}
+fetch("/api/ping",{cache:"no-store"})
+  .then(res=>res.ok?res.json():Promise.reject())
+  .then(j=>{if(j&&j.ok){REKAP=true;document.getElementById("privacy").textContent="Survei edukatif untuk bahan diskusi, bukan penilaian kinerja peserta. Jawaban per pertanyaan diproses di perangkat ini dan tidak disimpan. Yang dikirim ke panitia hanya warna hasilmu, tanpa nama, untuk rekap kelompok."}})
+  .catch(()=>{});
+build();
+</script>
+</body>
+</html>

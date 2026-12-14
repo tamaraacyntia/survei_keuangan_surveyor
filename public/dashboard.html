@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rekap Survei Kebiasaan Keuangan</title>
+<style>
+:root{color-scheme:light;--bg:#eff6fc;--ink:#10254d;--muted:#52647b;--line:#dbe7f2}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:1100px;margin:auto;padding:24px 20px 40px}
+header{background:linear-gradient(135deg,#064d9d,#0b8cdb);color:#fff;border-radius:20px;padding:22px 26px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.eyebrow{letter-spacing:1.5px;font-weight:700;font-size:13px}
+h1{margin:6px 0 0;font-size:28px;line-height:1.15}
+.total{text-align:right}
+.total b{display:block;font-size:56px;line-height:1;font-variant-numeric:tabular-nums}
+.total span{font-size:14px;opacity:.9}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.card{border-radius:20px;padding:22px;border:1px solid}
+.card h2{margin:0;font-size:22px;letter-spacing:1px}
+.card .n{font-size:88px;font-weight:800;line-height:1.05;margin:8px 0 0;font-variant-numeric:tabular-nums}
+.card .p{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.bar{height:12px;border-radius:99px;background:rgba(255,255,255,.7);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;transition:width .5s}
+.r{background:#fde9e9;color:#8e2026;border-color:#f3c3c5}.r i{background:#c8323a}
+.y{background:#fff4ce;color:#745500;border-color:#ecd790}.y i{background:#b98300}
+.g{background:#e1f5e8;color:#146436;border-color:#a9dcba}.g i{background:#1b8a4b}
+.info{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.info code{background:#e6f3ff;border-radius:8px;padding:3px 8px;font-size:15px}
+.muted{color:var(--muted);font-size:14px}
+button{font:inherit;font-weight:600;border:1px solid #c3d9ed;background:#fff;color:#07599e;border-radius:10px;padding:8px 14px;cursor:pointer}
+.st{display:inline-block;width:10px;height:10px;border-radius:50%;background:#1b8a4b;margin-right:6px}
+.st.off{background:#c8323a}
+@media(max-width:760px){.cards{grid-template-columns:1fr}.total{text-align:left}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<section class="info" id="login" style="margin:0 0 18px"><form id="lf" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><label for="tk"><b>Token panitia</b></label><input id="tk" type="password" autocomplete="off" style="font:inherit;padding:8px 12px;border:1px solid #c3d9ed;border-radius:10px;min-width:220px"><button type="submit">Buka rekap</button><span class="muted" id="lm" role="status"></span></form></section>
+<header>
+ <div><div class="eyebrow">REKAP PANITIA</div><h1>Survei Kebiasaan Keuangan</h1></div>
+ <div class="total"><b id="total">0</b><span>responden</span></div>
+</header>
+<section class="cards" aria-live="polite">
+ <div class="card r"><h2>MERAH</h2><div class="n" id="nr">0</div><div class="p" id="pr">0%</div><div class="bar"><i id="br"></i></div></div>
+ <div class="card y"><h2>KUNING</h2><div class="n" id="ny">0</div><div class="p" id="py">0%</div><div class="bar"><i id="by"></i></div></div>
+ <div class="card g"><h2>HIJAU</h2><div class="n" id="ng">0</div><div class="p" id="pg">0%</div><div class="bar"><i id="bg"></i></div></div>
+</section>
+<section class="info">
+ <div>Link peserta: <code id="urls"></code></div>
+ <div class="muted"><span class="st" id="st"></span><span id="stt">Menghubungkan</span> · <button id="reset" type="button">Kosongkan rekap</button></div>
+</section>
+<p class="muted">Persentase dibulatkan, jadi total bisa 99% atau 101%. Halaman ini hanya menampilkan angka setelah token panitia dimasukkan.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$("urls").textContent=location.origin+"/";
+let TOKEN=null,timer=null;
+try{TOKEN=sessionStorage.getItem("dt")}catch(e){}
+function show(s){
+  $("total").textContent=s.total;
+  [["r","merah"],["y","kuning"],["g","hijau"]].forEach(([k,n])=>{
+    const v=s[n],pct=s.total?Math.round(100*v/s.total):0;
+    $("n"+k).textContent=v;$("p"+k).textContent=pct+"%";$("b"+k).style.width=(s.total?100*v/s.total:0)+"%";
+  });
+}
+function tick(){
+  if(!TOKEN)return Promise.resolve();
+  return fetch("/api/stats",{cache:"no-store",headers:{"x-dashboard-token":TOKEN}}).then(r=>{
+    if(r.status===503){$("lm").textContent="Token dashboard belum diatur di server.";throw 0}
+    if(r.status===401){TOKEN=null;try{sessionStorage.removeItem("dt")}catch(e){}$("lm").textContent="Token salah.";throw 0}
+    if(!r.ok)throw 1;return r.json();
+  }).then(s=>{show(s);$("lm").textContent="";$("st").className="st";$("stt").textContent="Live";$("login").hidden=true;
+    if(!timer)timer=setInterval(tick,2000);
+  }).catch(()=>{$("st").className="st off";$("stt").textContent="Terputus"});
+}
+$("lf").addEventListener("submit",e=>{e.preventDefault();TOKEN=$("tk").value.trim();
+  try{sessionStorage.setItem("dt",TOKEN)}catch(e){}tick()});
+$("reset").addEventListener("click",()=>{
+  if(!TOKEN)return;
+  if(!confirm("Kosongkan semua rekap? Hitungan kembali ke 0."))return;
+  fetch("/api/reset",{method:"POST",headers:{"x-dashboard-token":TOKEN}}).then(tick);
+});
+tick();
+</script></body></html>

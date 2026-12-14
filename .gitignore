@@ -1,0 +1,6 @@
+hasil_rekap.json
+hasil_rekap.json.*
+*.lock
+__pycache__/
+.venv/
+.env
