@@ -89,9 +89,6 @@ const QS=[
 {k:"cicilan",n:"Beban cicilan",t:"Jumlahkan semua cicilan dan tagihan bulanan: kendaraan, KPR, kredit HP atau elektronik, paylater, pinjol, dan kartu kredit yang tidak langsung kamu lunasi penuh. Tagihan kartu kredit yang selalu kamu lunasi penuh tidak perlu dihitung. Kira-kira berapa persen dari gajimu?",
  o:[["Tidak ada cicilan",2],["Kurang dari 20%",2],["20% sampai 35%",1],["Lebih dari 35%",0,1],["Belum pernah menghitung",1]],
  z:"Cicilan dan tagihan memakai lebih dari 35% gaji.",w:"Cicilan memakai 20% sampai 35% gaji, atau belum pernah dihitung."},
-{k:"porsi",n:"Porsi pengeluaran",t:"Dalam 6 bulan terakhir, kira-kira berapa persen penghasilanmu habis tiap bulan untuk kebutuhan, gaya hidup, dan cicilan? (tidak termasuk tabungan dan investasi)",
- o:[["Kurang dari 80%",2],["80% sampai 95%",1],["Lebih dari 95%, atau kadang lebih besar dari penghasilan",0],["Belum pernah menghitung",1]],
- z:"Hampir semua penghasilan habis, nyaris tidak ada ruang untuk menabung.",w:"Pengeluaran memakai 80% sampai 95% penghasilan, atau belum pernah dihitung."},
 {k:"pakai",s:true,t:"Dalam 6 bulan terakhir, apakah kamu pernah memakai paylater (di toko online atau dompet digital), kartu kredit, cicilan 0%, atau pinjaman online?",
  ns:true,o:[["Ya, pernah memakai salah satunya"],["Tidak pernah sama sekali"]]},
 /* cabang U: pernah memakai paylater / kartu kredit */
@@ -115,31 +112,16 @@ const QS=[
 {k:"gali",n:"Gali lubang tutup lubang",t:"Dalam 6 bulan terakhir, pernahkah kamu meminjam untuk membayar cicilan atau tagihan lain? Pinjamannya bisa dari paylater, pinjol, kartu kredit, atau orang lain.",
  o:[["Tidak pernah",2],["Sekali atau dua kali",1],["Cukup sering",0,1]],
  z:"Kamu meminjam untuk membayar cicilan lain (gali lubang tutup lubang).",w:"Pernah meminjam untuk membayar cicilan lain."},
-{k:"diskon",n:"Belanja saat diskon",t:"Ada barang yang kamu mau sedang diskon besar, padahal tidak ada di rencana. Apa yang paling mungkin kamu lakukan?",
- o:[["Tunggu 1 sampai 2 hari dulu. Kalau masih mau dan uangnya ada, baru beli",2],["Langsung beli kalau uangnya ada",1],["Beli pakai paylater atau cicilan 0% karena bayarnya terasa ringan",0]],
- z:"Barang promo dibeli dengan cicilan karena terasa ringan.",w:"Belanja yang tidak direncanakan dibayar tunai tanpa dipikir dulu."},
-{k:"rusak",n:"Kebutuhan mendadak",t:"Kendaraan atau HP yang kamu pakai untuk bekerja tiba-tiba rusak. Biaya perbaikannya sebesar satu kali gaji. Uangnya kemungkinan besar dari mana?",
- o:[["Dana darurat atau tabungan yang memang disiapkan untuk itu",2],["Tabungan untuk tujuan lain, atau pinjam ke keluarga atau teman",1],["Paylater, pinjol, atau kartu kredit",0,1]],
- z:"Kebutuhan mendadak ditutup dengan paylater atau pinjaman.",w:"Kebutuhan mendadak memakai uang yang disiapkan untuk tujuan lain."},
-{k:"darurat",n:"Dana darurat",t:"Kalau penghasilanmu berhenti, uang tunai dan tabungan yang bisa kamu pakai (tanpa menjual aset atau berutang) cukup untuk berapa bulan pengeluaran?",
- o:[["6 bulan atau lebih",2],["3 sampai kurang dari 6 bulan",2],["1 sampai kurang dari 3 bulan",1],["Kurang dari 1 bulan, atau belum ada",0]],
- z:"Dana darurat kurang dari 1 bulan pengeluaran.",w:"Dana darurat baru cukup untuk 1 sampai 3 bulan pengeluaran."},
-{k:"tahunan",n:"Pengeluaran tahunan",t:"Pengeluaran yang datang setahun sekali atau beberapa kali setahun (pajak kendaraan, perpanjangan asuransi, uang sekolah, Lebaran, mudik), biasanya dibayar dari mana?",
- o:[["Dari uang yang disisihkan sedikit demi sedikit tiap bulan",2],["Dari gaji bulan itu, jadi bulan tersebut terasa berat",1],["Dari paylater, kartu kredit, atau pinjaman",0,1]],
- z:"Pengeluaran tahunan dibayar dengan paylater atau pinjaman.",w:"Pengeluaran tahunan dibayar dari gaji bulan itu, belum disiapkan sebelumnya."},
-{k:"thr",n:"THR dan bonus",t:"Saat menerima THR, bonus, atau uang tambahan, biasanya uang itu dipakai untuk apa?",
- o:[["Sebagian besar langsung diatur: bayar utang, tambah dana darurat, atau untuk tujuan jangka panjang",2],["Dibagi: sebagian ditabung atau untuk keluarga, sebagian untuk keinginan yang lama ditunda",1],["Habis cepat untuk belanja, atau terpakai untuk menutup cicilan dan tagihan",0]],
- z:"THR atau bonus cepat habis tanpa direncanakan.",w:"THR atau bonus dibagi, tapi belum sepenuhnya dipakai untuk memperkuat keuanganmu."},
 {k:"makan",n:"Bayar demi gengsi",t:"Kamu makan di luar bersama pasangan, dan tagihannya lebih besar dari rencana. Siapa yang biasanya membayar, dan uangnya dari mana?",
  h:"Kalau belum punya pasangan, bayangkan makan bersama gebetan atau teman dekat.",
  o:[["Bayar sendiri-sendiri sesuai pesanan masing-masing",2],["Dibagi atau gantian sesuai kemampuan, dan saya memilih tempat yang sesuai anggaran",2],["Saya yang bayar walau melebihi anggaran, diambil dari jatah bulan itu jadi kebutuhan lain berkurang",1],["Saya yang bayar demi menjaga gengsi, pakai paylater atau kartu kredit karena uang tunai tidak cukup",0,1]],
  z:"Membayar tagihan makan bersama demi gengsi dengan paylater atau kartu kredit.",w:"Membayar tagihan makan bersama sampai melewati anggaran, jatah kebutuhan lain berkurang."},
+{k:"darurat",n:"Dana darurat",t:"Kalau penghasilanmu berhenti, uang tunai dan tabungan yang bisa kamu pakai (tanpa menjual aset atau berutang) cukup untuk berapa bulan pengeluaran?",
+ o:[["6 bulan atau lebih",2],["3 sampai kurang dari 6 bulan",2],["1 sampai kurang dari 3 bulan",1],["Kurang dari 1 bulan, atau belum ada",0]],
+ z:"Dana darurat kurang dari 1 bulan pengeluaran.",w:"Dana darurat baru cukup untuk 1 sampai 3 bulan pengeluaran."},
 {k:"tempat",n:"Simpanan dana darurat",t:"Dana daruratmu disimpan di mana, dan secepat apa bisa dipakai?",
  o:[["Di rekening atau produk terpisah dari uang harian, dan bisa cair dalam 1 hari (tabungan, deposito, reksa dana pasar uang)",2],["Bercampur dengan rekening harian, atau berupa aset yang harus dijual dulu (emas, kendaraan, saham)",1],["Belum ada dana khusus. Kalau butuh uang mendadak, saya andalkan limit kartu atau pinjaman",0]],
  z:"Belum ada dana darurat yang terpisah. Kebutuhan mendadak mengandalkan limit kartu atau pinjaman.",w:"Dana darurat bercampur dengan uang harian atau sulit dicairkan cepat."},
-{k:"jaga",n:"Menjaga dana darurat",t:"Dalam 12 bulan terakhir, apa yang terjadi dengan dana daruratmu?",
- o:[["Masih utuh untuk keadaan darurat, atau sudah terpakai untuk darurat lalu saya isi lagi",2],["Pernah terpakai untuk keinginan (liburan, gadget, belanja) dan belum sepenuhnya diganti",1],["Belum punya dana darurat, jadi tidak ada yang dijaga",0]],
- z:"Belum punya dana darurat yang bisa dijaga.",w:"Dana darurat pernah terpakai untuk keinginan dan belum sepenuhnya diganti."}
 ];
 const SELF=["Merah","Kuning","Hijau"];
 const SECS={U:"Penggunaan Paylater dan Kartu Kredit",N:"Kebutuhan Mendadak dan Belanja Besar"};
@@ -151,10 +133,10 @@ function evaluate(vals,path){
   vq.forEach(q=>{const o=q.o[vals[q.k]];A[q.k]=o[1];if(o[2])debt++;items.push({q,s:o[1]})});
   const a=items.map(x=>x.s), n=a.length;
   const zeros=a.filter(x=>x===0).length, twos=a.filter(x=>x===2).length;
-  const cz=["darurat","tempat","jaga"].filter(k=>A[k]===0).length; // tiga pertanyaan dana darurat dihitung satu sebagai angka nol
+  const cz=["darurat","tempat"].filter(k=>A[k]===0).length; // dua pertanyaan dana darurat dihitung satu sebagai angka nol
   const zerosAdj=zeros-Math.max(0,cz-1);
   let k=1, why="masih ada kebiasaan yang belum konsisten.";
-  if(A.gali===0||debt>=2||zerosAdj>=4||(A.kas===0&&A.cicilan===0&&A.darurat===0)){
+  if(A.gali===0||debt>=2||zerosAdj>=Math.ceil(n*0.25)||(A.kas===0&&A.cicilan===0&&A.darurat===0)){
     k=0;
     why=A.gali===0?"kamu meminjam untuk membayar cicilan lain."
       :debt>=2?"ada dua atau lebih kebiasaan utang yang berisiko."
@@ -168,13 +150,9 @@ function evaluate(vals,path){
   const notes=[];
   if(A.limit===0&&A.bayar===2)notes.push("Tagihanmu terlihat lunas, tapi limit yang terbuka langsung dipakai lagi. Lunasnya hanya sementara karena utang berputar kembali.");
   if(A.limit===0&&A.kas===2)notes.push("Kamu bilang uang tidak pernah menipis, tapi limit paylater dipakai lagi karena gaji habis untuk cicilan. Cek lagi arus kas bulananmu.");
-  if(A.nabung===2&&A.thr===0)notes.push("Kamu sudah rutin menabung di awal gajian, tapi THR dan bonus cepat habis. Coba terapkan kebiasaan yang sama untuk uang tambahan.");
-  if(A.darurat===2&&(A.tempat===0||A.jaga===0))notes.push("Kamu bilang dana darurat sudah 3 bulan atau lebih, tapi di pertanyaan lain kamu belum punya dana khusus yang terpisah. Cek lagi: yang kamu hitung itu dana darurat, atau tabungan harian dan limit kartu?");
-  if(A.darurat===2&&A.rusak===0)notes.push("Kamu bilang dana darurat cukup, tapi saat ada kejadian mendadak kamu pilih paylater atau pinjaman. Cek apakah dana daruratmu benar-benar terpisah dan bisa cair cepat.");
+  if(A.darurat===2&&A.tempat===0)notes.push("Kamu bilang dana darurat sudah 3 bulan atau lebih, tapi di pertanyaan lain kamu belum punya dana khusus yang terpisah. Cek lagi: yang kamu hitung itu dana darurat, atau tabungan harian dan limit kartu?");
   if(A.bayar===2&&A.gali===0)notes.push("Tagihanmu terlihat lunas, tapi sebagian dibayar dari pinjaman lain. Itu hanya menunda masalah, belum menyelesaikannya.");
   if(A.kas===2&&A.fungsi===0)notes.push("Uangmu tidak pernah menipis, tapi paylater dipakai untuk kebutuhan harian. Bisa jadi uangmu terlihat cukup karena sebagian kebutuhan dibayar pakai paylater.");
-  if(A.kas===2&&A.porsi===0)notes.push("Kamu bilang uang tidak pernah menipis, tapi hampir seluruh penghasilan habis. Ruang gerakmu sangat tipis, jadi satu kejadian tak terduga bisa langsung mengubah keadaan.");
-  if(A.nabung===2&&A.porsi===0)notes.push("Kamu menabung di awal gajian, tapi pengeluaran hampir menghabiskan penghasilan. Cek lagi apakah tabunganmu benar-benar bertambah, atau terambil lagi di tengah bulan.");
   return {items,a,k,why,debt,zeros,twos,notes};
 }
 //DATA-END
