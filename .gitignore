@@ -4,3 +4,5 @@ hasil_rekap.json.*
 __pycache__/
 .venv/
 .env
+hasil_investor.json
+hasil_investor.json.*

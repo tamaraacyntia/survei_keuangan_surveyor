@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Know Yourself as an Investor</title>
+<meta name="claude:search" content="Kuesioner profil investor berbahasa Indonesia: kondisi keuangan, tujuan investasi, toleransi dan kapasitas risiko, pengalaman dan pengetahuan. Peserta menjawab 20 pertanyaan lalu melihat kartu profil investor indikatif. Tampilan biru bersih dan nyaman di ponsel.">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#eff6fc; --card:#ffffff; --ink:#10254d; --muted:#52647b; --line:#dbe7f2;
+  --blue:#066ac1; --blue-d:#064d9d; --sel:#e6f3ff; --selb:#0879cd;
+  --r-bg:#fde9e9; --r-fg:#8e2026; --y-bg:#fff4ce; --y-fg:#745500; --g-bg:#e1f5e8; --g-fg:#146436;
+  --o-bg:#fde4d3; --o-fg:#8a3f12; --n-bg:#e8eef5; --n-fg:#52647b;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font)}
+main{max-width:720px;margin:auto;padding:24px 16px 40px}
+header{background:linear-gradient(135deg,#064d9d,#0b8cdb);color:#fff;padding:26px;border-radius:20px;margin-bottom:18px}
+.eyebrow{letter-spacing:1.5px;font-weight:700;font-size:13px}
+h1{font-size:30px;line-height:1.15;margin:10px 0;text-wrap:balance}
+header p{margin:8px 0}
+.muted{color:var(--muted);font-size:13px}
+progress{width:100%;height:10px;accent-color:var(--selb)}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:16px;margin:0 0 14px;padding:16px;min-width:0}
+legend{float:left;width:100%;padding:0;margin:0 0 10px;font-weight:700;line-height:1.4}
+legend+*{clear:both}
+.hint{margin:0 0 4px;color:var(--muted);font-size:14px}
+label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;cursor:pointer}
+label:has(input:checked){background:var(--sel);border-color:var(--selb)}
+label:focus-within{outline:3px solid #7ab8ee;outline-offset:1px}
+input[type=radio],input[type=checkbox]{accent-color:var(--selb);margin-top:5px;flex-shrink:0}
+input[type=text]{font:inherit;width:100%;padding:10px 12px;border:1px solid #c3d9ed;border-radius:10px;margin:2px 0 6px}
+.actions{display:grid;gap:6px;margin-top:6px}
+button{font:inherit;font-weight:700;border:none;border-radius:12px;padding:14px 20px;cursor:pointer;background:var(--blue);color:#fff;width:100%}
+button:focus-visible{outline:3px solid #7ab8ee;outline-offset:2px}
+button.secondary{color:#07599e;background:#fff;border:1px solid #c3d9ed}
+.sec{margin:26px 0 8px}.sec>h2{font-size:19px;line-height:1.3;margin:0 0 4px;color:var(--blue-d)}
+.sec>h3{font-size:16px;margin:0 0 4px;color:var(--blue-d)}
+.sec>p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.err{color:#b3261e;font-weight:600;font-size:14px;margin:6px 0 0}
+.chart{background:#fbfcfe;border:1px solid var(--line);border-radius:12px;padding:12px 10px 10px;margin:4px 0 10px}
+.chart .cap{font-size:12px;color:var(--muted);margin:0 0 8px}
+.crow{display:grid;grid-template-columns:22px 1fr;align-items:center;height:34px}
+.crow b{font-size:17px}
+.plot{position:relative;height:26px}
+.plot::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1px solid #555}
+.bar{position:absolute;top:2px;height:22px;border-radius:4px}
+.bar.l{right:50%;background:#d9665f}.bar.g{left:50%;background:#34996b}
+.val{position:absolute;top:2px;line-height:22px;font-size:13px;font-weight:600;white-space:nowrap}
+.axis{position:relative;height:16px;margin:2px 0 0 22px;font-size:11px;color:var(--muted)}
+.axis span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.legendc{display:flex;gap:16px;font-size:12px;color:var(--muted);margin:8px 0 4px}
+.legendc i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.ctab{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+.ctab th,.ctab td{text-align:left;padding:5px 4px;border-top:1px solid var(--line)}
+.ctab td:nth-child(2){color:#b3453e}.ctab td:nth-child(3){color:#23764f}
+.result{border-radius:18px;padding:22px;margin-top:18px;border:1px solid var(--line);background:var(--card)}
+.result h2{margin:4px 0 8px;font-size:22px;line-height:1.2}
+.result h3{margin:18px 0 6px;font-size:16px}
+.result p{margin:6px 0}
+.result hr{border:none;border-top:1px solid var(--line);margin:14px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0}
+.badge{display:inline-block;border-radius:999px;padding:2px 14px;font-size:13px;font-weight:700;white-space:nowrap}
+.bm{background:var(--r-bg);color:var(--r-fg)}.bk{background:var(--y-bg);color:var(--y-fg)}.bh{background:var(--g-bg);color:var(--g-fg)}
+.bo{background:var(--o-bg);color:var(--o-fg)}.bn{background:var(--n-bg);color:var(--n-fg)}
+.lab{font-size:13px;color:var(--muted);margin:0}
+.big{font-size:24px;font-weight:800;margin:2px 0 4px}
+.c0{color:#d62f3a}.c1{color:#9a6b00}.c2{color:#1b8a4b}.c3{color:#52647b}
+.review{background:var(--y-bg);color:var(--y-fg);border-radius:12px;padding:10px 12px;margin:12px 0}
+ul.list{margin:6px 0;padding-left:20px}
+ul.list li{margin:4px 0}
+.fine{font-size:13px;color:var(--muted)}
+[hidden]{display:none!important}
+@media (max-width:420px){h1{font-size:26px}}
+@media print{button{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">SEMINAR FINANCIAL LITERACY</div>
+  <h1>Know Yourself as an Investor</h1>
+  <p>Kenali dirimu sebelum berinvestasi. Pilih jawaban sesuai kondisi Anda saat ini. Untuk tujuan investasi, fokuslah pada satu tujuan yang menjadi prioritas. Pertanyaan profil risiko tidak memiliki jawaban benar atau salah. Bila belum mengetahui, pilih opsi yang tersedia.</p>
+</header>
+
+<p class="muted" id="progressText">0 pertanyaan terjawab</p>
+<progress id="progress" value="0" max="20"></progress>
+<form id="quiz" style="margin-top:14px"></form>
+<section id="result" class="result" hidden aria-live="polite" tabindex="-1"></section>
+<p class="muted" id="privacy">Kuesioner edukatif, bukan rekomendasi investasi dan bukan penilaian kinerja peserta. Form ini tidak meminta nama atau data pribadi. Jawaban diproses di perangkat ini.</p>
+</main>
+
+<script>
+//DATA-START
+// Setiap opsi: [teks, skor]. Skor risiko: A sampai D = 1 sampai 4, "Belum mengetahui" = null (tidak tersedia).
+const QS=[
+/* Section A */
+{t:"Berdasarkan hasil Financial Health Check yang telah Anda isi sebelumnya, kategori kondisi keuangan apa yang Anda peroleh?",
+ head:"<h2>Section A. Financial Health Check</h2>",
+ o:[["Merah",0],["Kuning",1],["Hijau",2],["Belum mengisi atau tidak ingat hasilnya",3]]},
+/* Section B */
+{t:"Apa tujuan utama Anda berinvestasi atau berencana untuk mulai berinvestasi?",
+ head:"<h2>Section B. Investment Objective</h2><p>Bagian ini tidak memiliki skor.</p>",other:8,
+ o:[["Menjaga nilai uang agar tidak tergerus inflasi"],["Mempersiapkan kebutuhan pribadi (liburan, kendaraan, pernikahan, dsb.)"],["Mempersiapkan dana pendidikan anak"],["Mempersiapkan dana pembelian rumah"],["Mempersiapkan dana pensiun"],["Mendapatkan penghasilan tambahan secara berkala"],["Mengembangkan kekayaan dalam jangka panjang"],["Belum memiliki tujuan investasi yang spesifik"],["Lainnya"]]},
+{t:"Kapan Anda berencana menggunakan dana investasi tersebut?",
+ o:[["Kurang dari 1 tahun"],["1 hingga kurang dari 3 tahun"],["3 hingga kurang dari 5 tahun"],["5 hingga kurang dari 10 tahun"],["10 tahun atau lebih"],["Belum menentukan"]]},
+{t:"Berapa target dana yang ingin Anda kumpulkan untuk mencapai tujuan tersebut?",
+ o:[["Kurang dari Rp10 juta"],["Rp10 juta hingga kurang dari Rp50 juta"],["Rp50 juta hingga kurang dari Rp100 juta"],["Rp100 juta hingga kurang dari Rp500 juta"],["Rp500 juta hingga kurang dari Rp1 miliar"],["Rp1 miliar atau lebih"],["Belum menentukan target dana"],["Tidak bersedia menjawab"]]},
+{t:"Setelah memenuhi kebutuhan sehari-hari dan kewajiban finansial, berapa dana yang mampu Anda sisihkan secara rutin setiap bulan untuk investasi?",
+ o:[["Saat ini belum dapat menyisihkan dana untuk investasi"],["Kurang dari Rp250.000"],["Rp250.000 hingga kurang dari Rp500.000"],["Rp500.000 hingga kurang dari Rp1 juta"],["Rp1 juta hingga kurang dari Rp2 juta"],["Rp2 juta atau lebih"],["Belum mengetahui kemampuan saya"],["Tidak bersedia menjawab"]]},
+{t:"Seberapa penting bagi Anda untuk dapat mencairkan dana investasi sewaktu-waktu?",
+ o:[["Sangat penting, karena dana mungkin dibutuhkan sewaktu-waktu"],["Cukup penting, saya ingin memiliki fleksibilitas untuk mencairkan dana"],["Tidak terlalu penting, saya bersedia menyimpan dana hingga jangka waktu tertentu"],["Tidak menjadi prioritas, saya mempersiapkan dana untuk jangka panjang"],["Belum mengetahui"]]},
+{t:"Berapa dana awal yang saat ini tersedia untuk diinvestasikan, di luar dana darurat dan kebutuhan sehari-hari?",
+ o:[["Belum memiliki dana awal"],["Kurang dari Rp1 juta"],["Rp1 juta hingga kurang dari Rp5 juta"],["Rp5 juta hingga kurang dari Rp10 juta"],["Rp10 juta hingga kurang dari Rp25 juta"],["Rp25 juta atau lebih"],["Belum mengetahui"],["Tidak bersedia menjawab"]]},
+{t:"Dari mana sumber dana yang Anda rencanakan untuk berinvestasi?",
+ o:[["Dana pribadi yang tersedia setelah kebutuhan, kewajiban dan dana darurat"],["Tabungan yang masih mungkin dibutuhkan untuk kebutuhan lain"],["Dana pinjaman atau utang"],["Gabungan dana pribadi dan dana pinjaman"],["Belum memiliki dana atau belum menentukan"]]},
+/* Section C: Risk Tolerance */
+{t:"Anda menginvestasikan Rp10 juta. Setelah tiga bulan, nilai investasi Anda turun menjadi Rp9 juta. Apa yang kemungkinan besar akan Anda lakukan?",
+ head:"<h2>Section C. Risk Profiling</h2><p>Kenali tingkat kenyamanan dan kemampuan Anda dalam menghadapi risiko investasi. Pilih jawaban yang paling menggambarkan kondisi Anda; jika belum pernah berinvestasi, bayangkan situasi tersebut. Opsi &ldquo;belum mengetahui&rdquo; tersedia apabila Anda belum dapat menentukan.</p><h3>C.1 Risk Tolerance: kesediaan menerima risiko</h3>",
+ o:[["Mencairkan seluruh investasi karena khawatir mengalami kerugian lebih besar",1],["Mencairkan sebagian investasi untuk mengurangi risiko kerugian",2],["Mempertahankan investasi sambil memantau dan mengevaluasi kondisinya",3],["Mempertimbangkan menambah investasi apabila hasil evaluasi menunjukkan prospek yang masih baik",4],["Belum mengetahui atau belum dapat menentukan",null]]},
+{t:"Seberapa besar penurunan sementara nilai investasi yang masih dapat Anda terima tanpa merasa perlu segera mencairkannya?",
+ o:[["Kurang dari 5%",1],["5% hingga kurang dari 10%",2],["10% hingga kurang dari 20%",3],["20% atau lebih",4],["Belum mengetahui atau belum dapat menentukan",null]]},
+{t:"Jika tersedia empat pilihan investasi dengan ilustrasi potensi keuntungan dan kerugian dalam satu tahun, manakah yang paling membuat Anda nyaman?",
+ chart:true,
+ o:[["Pilihan A: &minus;2% hingga +4% (Rp9,8 juta sampai Rp10,4 juta)",1],["Pilihan B: &minus;5% hingga +8% (Rp9,5 juta sampai Rp10,8 juta)",2],["Pilihan C: &minus;15% hingga +20% (Rp8,5 juta sampai Rp12 juta)",3],["Pilihan D: &minus;30% hingga +40% (Rp7 juta sampai Rp14 juta)",4],["Belum mengetahui atau belum dapat menentukan",null]]},
+{t:"Manakah pernyataan yang paling menggambarkan preferensi Anda dalam berinvestasi?",
+ o:[["Saya lebih mengutamakan keamanan dana, meskipun keuntungan relatif kecil",1],["Saya bersedia menerima sedikit risiko untuk potensi keuntungan lebih tinggi",2],["Saya menginginkan keseimbangan antara risiko dan potensi keuntungan",3],["Saya mengutamakan pertumbuhan nilai investasi jangka panjang dan bersedia menghadapi risiko tinggi",4],["Belum mengetahui atau belum dapat menentukan",null]]},
+/* Section C: Risk Capacity */
+{t:"Jika Anda mengalami kerugian permanen sebesar 20% dari dana yang diinvestasikan, bagaimana dampaknya terhadap kondisi keuangan Anda?",
+ head:"<h3>C.2 Risk Capacity: kemampuan menanggung risiko</h3>",
+ o:[["Mengganggu pemenuhan kebutuhan sehari-hari atau pembayaran kewajiban",1],["Menyebabkan saya harus menunda kebutuhan finansial yang penting",2],["Mengharuskan saya menyesuaikan sebagian rencana keuangan",3],["Tidak berdampak signifikan terhadap kondisi keuangan saya",4],["Belum mengetahui atau belum dapat menentukan",null]]},
+{t:"Jika tiba-tiba muncul kebutuhan mendesak dengan nominal cukup besar, apakah Anda perlu mencairkan dana investasi untuk memenuhinya?",
+ o:[["Ya, hampir pasti",1],["Kemungkinan besar perlu mencairkan investasi",2],["Kemungkinan kecil karena masih memiliki sumber dana lain",3],["Tidak perlu karena memiliki dana cadangan yang memadai",4],["Belum mengetahui atau belum dapat menentukan",null]]},
+{t:"Jika nilai investasi belum mencapai target ketika dana tersebut akan digunakan, seberapa fleksibel Anda dalam menunda waktu pencapaian tujuan tersebut?",
+ o:[["Tidak dapat ditunda sama sekali karena merupakan kebutuhan wajib",1],["Dapat ditunda beberapa bulan",2],["Dapat ditunda sekitar 1 sampai 2 tahun",3],["Sangat fleksibel dan dapat ditunda beberapa tahun",4],["Belum mengetahui atau belum dapat menentukan",null]]},
+/* Section D */
+{t:"Instrumen keuangan apa saja yang pernah atau sedang Anda miliki?",multi:true,
+ head:"<h2>Section D. Investment Knowledge &amp; Experience</h2><p>Bagian ini membantu mengenali pengalaman dan pemahaman investasi untuk menyesuaikan materi edukasi. Jawablah sesuai pengalaman dan pemahaman Anda sendiri.</p><h3>D.1 Investment Experience</h3>",
+ hint:"Dapat memilih lebih dari satu. Pilihan terakhir bersifat eksklusif.",
+ o:[["Tabungan biasa"],["Deposito"],["Emas"],["Reksa dana (pasar uang, pendapatan tetap, campuran, atau saham)"],["Surat Berharga Negara (SBN)"],["Obligasi korporasi"],["Saham"],["Aset kripto"],["Instrumen lainnya"],["Belum pernah memiliki instrumen di atas"]]},
+{t:"Sudah berapa lama Anda berinvestasi di luar tabungan biasa?",
+ o:[["Belum pernah berinvestasi"],["Kurang dari 1 tahun"],["1 hingga kurang dari 3 tahun"],["3 tahun atau lebih"]]},
+{t:"Menurut Anda, bagaimana hubungan antara potensi keuntungan dan risiko investasi?",sh:true,
+ head:"<h3>D.2 Investment Knowledge</h3>",
+ o:[["Semakin tinggi potensi keuntungan, umumnya semakin tinggi risiko",1],["Semakin tinggi potensi keuntungan, semakin rendah risiko",0],["Seluruh produk investasi memiliki tingkat risiko yang sama",0],["Belum mengetahui",0]]},
+{t:"Apabila seluruh dana investasi ditempatkan pada saham satu perusahaan, dibandingkan dengan membaginya ke beberapa perusahaan dari sektor yang berbeda, bagaimana risiko konsentrasinya?",sh:true,
+ o:[["Lebih rendah",0],["Sama saja",0],["Lebih tinggi",1],["Belum mengetahui",0]]},
+{t:"Apabila suatu produk investasi mencatat keuntungan 15% pada tahun sebelumnya, apakah produk tersebut pasti menghasilkan keuntungan yang sama tahun ini?",sh:true,
+ o:[["Ya, karena memiliki riwayat keuntungan yang baik",0],["Tidak, karena kinerja masa lalu tidak menjamin hasil investasi di masa depan",1],["Ya, selama menggunakan platform investasi yang resmi",0],["Belum mengetahui",0]]}
+];
+const CONCEPTS=["Hubungan potensi keuntungan dan risiko","Risiko konsentrasi dan diversifikasi","Kinerja masa lalu tidak menjamin hasil mendatang"];
+const FH=["Merah","Kuning","Hijau","Belum diketahui"];
+const LV=["Rendah","Sedang","Tinggi","Belum lengkap"];
+const PROF=["Konservatif","Moderat","Agresif","Perlu melengkapi assessment"];
+const KN=["Needs Financial Education","Beginner","Developing","Basic Concepts Understood"];
+const KNT=["Pelajari konsep dasar investasi.","Perkuat konsep yang belum dipahami.","Tinjau konsep yang belum dikuasai dan risiko produk.","Lanjut belajar karakteristik produk, biaya, dan risiko."];
+const EXP=["Belum berpengalaman","Pengalaman awal","Pengalaman berkembang","Pengalaman lebih lama (pemahaman tetap perlu diuji)"];
+const READY=[
+ ["Not Yet Ready","Prioritas saat ini adalah memperbaiki fondasi keuangan sebelum mengalokasikan dana ke investasi berisiko."],
+ ["Almost Ready","Fondasi keuangan Anda mulai terbentuk tetapi perlu diperkuat. Prioritaskan penguatan fondasi sebelum mengalokasikan dana ke investasi berisiko."],
+ ["Ready","Fondasi keuangan Anda relatif lebih siap. Langkah berikutnya adalah menumbuhkan dana secara terukur sesuai tujuan, jangka waktu, dan kemampuan Anda."],
+ ["Perlu Verifikasi","Hasil Financial Health Check belum diketahui. Isi atau periksa kembali survei kebiasaan keuangan terlebih dahulu."]
+];
+const PROFTXT=[
+ "Kesediaan atau kemampuan menanggung risiko terbatas; prioritaskan keamanan modal dan kebutuhan likuiditas.",
+ "Kesediaan dan kemampuan sekurangnya sedang; pertimbangkan keseimbangan antara stabilitas dan pertumbuhan.",
+ "Kesediaan dan kemampuan sama-sama tinggi; risiko tinggi tetap harus sesuai tujuan, jangka waktu, dan pemahaman."
+];
+// langkah berikutnya: baris = warna Financial Health (0 merah, 1 kuning, 2 hijau), kolom = profil efektif
+const GATE=[
+ ["Perbaiki fondasi keuangan dan lindungi dulu kebutuhan pokok serta likuiditas.",
+  "Perbaiki fondasi keuangan lebih dulu dan tunda arahan investasi berisiko.",
+  "Perbaiki fondasi keuangan lebih dulu. Karena warna merah tampak berbeda dengan kapasitas risiko yang tinggi, periksa kembali jawaban Anda bersama fasilitator."],
+ ["Perkuat fondasi keuangan. Opsi berisiko rendah baru dipertimbangkan jika ada dana yang benar-benar tersedia.",
+  "Perkuat fondasi keuangan, perdalam pemahaman, dan evaluasi apakah ada dana lebih yang bisa dipakai.",
+  "Perkuat fondasi keuangan dan tinjau kapasitas risiko sebelum mempertimbangkan arahan berisiko tinggi."],
+ ["Evaluasi opsi yang stabil dan likuid sesuai tujuan Anda.",
+  "Evaluasi portofolio yang sesuai dengan jangka waktu dan kapasitas risiko Anda.",
+  "Evaluasi opsi pertumbuhan yang terdiversifikasi, sesuai jangka waktu dan pengetahuan Anda."]
+];
+const FOUND=["Perbaiki fondasi keuangan lebih dulu.","Perkuat fondasi keuangan lebih dulu.","Fondasi keuangan Anda relatif siap."];
+function evaluate(ans){
+  const s=i=>QS[i].o[ans[i]][1];            // skor opsi yang dipilih; null = tidak tersedia
+  const sum=a=>a.reduce((x,y)=>x+y,0);
+  const fh=s(0);
+  const t=[8,9,10,11].map(s), c=[12,13,14].map(s);
+  const tOk=t.every(x=>x!==null), cOk=c.every(x=>x!==null);
+  const tol=tOk?(sum(t)<=7?0:sum(t)<=11?1:2):null;          // 4-7 rendah, 8-11 sedang, 12-16 tinggi
+  let cap=cOk?(sum(c)<=5?0:sum(c)<=8?1:2):null;             // 3-5 rendah, 6-8 sedang, 9-12 tinggi
+  const crit13=s(12)===1, crit14=s(13)===1, crit15=s(14)===1;
+  if(crit13)cap=0;                                           // critical indicator: kerugian mengganggu kebutuhan pokok
+  const complete=tOk&&cOk;
+  const prof=complete?Math.min(tol,cap):null;                // profil efektif = yang lebih rendah
+  const review=cap!==null&&((fh===1&&cap===2)||(fh===0&&cap>=1));
+  const know=s(17)+s(18)+s(19);
+  const concepts=[17,18,19].filter(i=>s(i)===0).map(i=>CONCEPTS[i-17]);
+  const exp=ans[16];
+  const notes=[];
+  if(ans[2]===0||ans[5]===0)notes.push("Dana atau tujuan jangka pendek (kurang dari 1 tahun) dan kebutuhan mencairkan sewaktu-waktu menuntut likuiditas. Utamakan kecocokan likuiditas dan pelestarian dana; produk yang nilainya naik-turun kurang cocok untuk tujuan ini.");
+  if(ans[4]===0||ans[6]===0)notes.push("Saat ini belum ada dana yang bisa diinvestasikan. Fokuslah pada kesiapan keuangan, bukan pada membeli produk.");
+  if(ans[7]===1||ans[7]===2||ans[7]===3)notes.push("Sumber dana investasi perlu diperiksa. Hindari berinvestasi dengan utang atau dengan dana yang masih dibutuhkan untuk kebutuhan lain.");
+  if(ans[1]===7||ans[2]===5||ans[3]===6)notes.push("Tujuan, waktu, atau target dana belum jelas. Merumuskannya lebih dulu akan membantu rencana yang lebih realistis, tanpa menjanjikan hasil tertentu.");
+  if(crit13)notes.push("Kerugian sebesar 20% dapat mengganggu kebutuhan pokok atau kewajiban Anda, sehingga kapasitas risiko dinilai rendah.");
+  if(crit14||crit15)notes.push("Kebutuhan likuiditas atau tenggat waktu Anda kurang fleksibel. Pastikan pilihan Anda cocok dengan tujuan dan jangka waktunya.");
+  return {fh,tol,cap,prof,review,know,concepts,exp,notes,complete,crit13,
+    rec:{fh,tol:tol===null?3:tol,cap:cap===null?3:cap,prof:prof===null?3:prof,know,rev:review?1:0}};
+}
+//DATA-END
+
+const form=document.getElementById("quiz"), result=document.getElementById("result");
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const CH=[["A",-2,4,"Rp9,8 juta","Rp10,4 juta"],["B",-5,8,"Rp9,5 juta","Rp10,8 juta"],["C",-15,20,"Rp8,5 juta","Rp12 juta"],["D",-30,40,"Rp7 juta","Rp14 juta"]];
+function chartHTML(){
+  const rows=CH.map(r=>{
+    const lw=Math.abs(r[1])/40*36, gw=r[2]/40*36;
+    return `<div class="crow"><b>${r[0]}</b><div class="plot"><span class="bar l" style="width:${lw}%"></span><span class="bar g" style="width:${gw}%"></span>`+
+      `<span class="val" style="right:calc(50% + ${lw}% + 6px)">&minus;${Math.abs(r[1])}%</span><span class="val" style="left:calc(50% + ${gw}% + 6px)">+${r[2]}%</span></div></div>`;
+  }).join("");
+  const tab=CH.map(r=>`<tr><td>${r[0]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join("");
+  return `<div class="chart"><p class="cap">Ilustrasi modal investasi Rp10.000.000</p>${rows}`+
+    `<div class="axis"><span style="left:14%">&minus;40%</span><span style="left:32%">&minus;20%</span><span style="left:50%">0%</span><span style="left:68%">+20%</span><span style="left:86%">+40%</span></div>`+
+    `<div class="legendc"><span><i style="background:#d9665f"></i>Potensi kerugian</span><span><i style="background:#34996b"></i>Potensi keuntungan</span></div>`+
+    `<table class="ctab"><thead><tr><th>Pilihan</th><th>Nilai terendah</th><th>Nilai tertinggi</th></tr></thead><tbody>${tab}</tbody></table>`+
+    `<p class="muted" style="margin:8px 0 0">Ilustrasi hipotetis, bukan proyeksi, jaminan hasil, atau batas kerugian. Hasil aktual dapat berada di luar rentang; rentang tidak menunjukkan probabilitas hasil.</p></div>`;
+}
+function build(){
+  let h="";
+  QS.forEach((q,i)=>{
+    if(q.head)h+=`<div class="sec">${q.head}</div>`;
+    const base=q.o.map((o,j)=>[o[0],j]);
+    if(q.sh){const last=base.pop();shuffle(base);base.push(last)}
+    const type=q.multi?"checkbox":"radio", name="q"+(i+1);
+    h+=`<fieldset id="f${i+1}"><legend>${i+1}. ${q.t}</legend>`+(q.hint?`<p class="hint">${q.hint}</p>`:"")+(q.chart?chartHTML():"")+
+      base.map(([txt,j])=>`<label><input type="${type}" name="${name}" value="${j}"${q.multi?"":" required"}><span>${txt}</span></label>`).join("")+
+      (q.other!==undefined?`<div id="otherBox" hidden><input type="text" id="otherTxt" maxlength="100" placeholder="Tuliskan tujuan Anda (opsional, tidak disimpan dan tidak dikirim)" aria-label="Tujuan lainnya"></div>`:"")+
+      (q.multi?`<p class="err" id="err16" hidden>Pilih minimal satu jawaban.</p>`:"")+`</fieldset>`;
+  });
+  h+=`<div class="actions"><button type="submit">Kirim dan Lihat Hasil</button><button type="button" class="secondary" id="resetBtn">Isi Ulang</button></div>`;
+  form.innerHTML=h;
+  result.hidden=true;
+  sync();
+}
+function answers(){
+  return QS.map((q,i)=>{
+    const els=[...form.elements["q"+(i+1)]||[]];
+    if(q.multi)return els.filter(e=>e.checked).map(e=>Number(e.value));
+    const c=els.find(e=>e.checked);return c?Number(c.value):null;
+  });
+}
+function sync(){
+  const a=answers();
+  const n=a.filter((v,i)=>QS[i].multi?v.length>0:v!==null).length;
+  document.getElementById("progress").value=n;
+  document.getElementById("progressText").textContent=n+" dari "+QS.length+" pertanyaan terjawab";
+  const ob=document.getElementById("otherBox");
+  if(ob){ob.hidden=a[1]!==QS[1].other}
+}
+form.addEventListener("change",e=>{
+  if(e.target.name==="q16"){
+    const last=QS[15].o.length-1, boxes=[...form.elements.q16];
+    if(Number(e.target.value)===last&&e.target.checked)boxes.forEach(b=>{if(Number(b.value)!==last)b.checked=false});
+    else if(e.target.checked)boxes.forEach(b=>{if(Number(b.value)===last)b.checked=false});
+    document.getElementById("err16").hidden=true;
+  }
+  sync();result.hidden=true;
+});
+form.addEventListener("click",e=>{if(e.target.id==="resetBtn"){build();window.scrollTo({top:0})}});
+const BF=["bm","bk","bh","bn"], BL=["bo","bk","bh","bn"];
+form.addEventListener("submit",e=>{
+  e.preventDefault();
+  const a=answers();
+  if(a[15].length===0){const er=document.getElementById("err16");er.hidden=false;document.getElementById("f16").scrollIntoView({behavior:"smooth",block:"center"});return}
+  const r=evaluate(a);
+  const readyIdx=r.fh;
+  const rd=READY[readyIdx];
+  let line1="";
+  if(r.prof===null){
+    line1="Profil risiko belum dapat ditetapkan karena ada jawaban yang masih &ldquo;belum mengetahui&rdquo;. Profil akhir sengaja tidak dihitung dari data yang tidak lengkap.";
+  }else if(r.tol>r.cap){
+    line1="Anda cukup nyaman menghadapi fluktuasi investasi, tetapi kemampuan finansial untuk menanggung kerugian masih lebih terbatas.";
+  }else if(r.tol<r.cap){
+    line1="Kemampuan finansial Anda untuk menanggung kerugian lebih besar daripada kenyamanan Anda menghadapi fluktuasi. Pilihan tetap perlu mengikuti hal yang membuat Anda nyaman.";
+  }else{
+    line1="Kenyamanan Anda menghadapi fluktuasi sejalan dengan kemampuan finansial Anda.";
+  }
+  const profSub=r.prof===null?"Lengkapi jawaban profil risiko (Section C) bersama fasilitator, atau ulangi setelah memahami materinya.":
+    (r.tol>r.cap?"Keberanian mengambil risiko tidak didukung kemampuan finansial yang memadai. ":"")+PROFTXT[r.prof];
+  let next;
+  if(r.fh===3)next="Isi atau verifikasi Financial Health Check terlebih dahulu. Anda dapat mengisi <a href=\"/\">Survei Kebiasaan Keuangan</a>.";
+  else if(r.prof===null)next=FOUND[r.fh]+" Lalu lengkapi dulu jawaban profil risiko.";
+  else next=GATE[r.fh][r.prof];
+  const feedback=line1+" "+(r.fh===3?"":(r.fh===2?"Fokuslah pada tujuan, jangka waktu, dan pemahaman produk. ":"Prioritas Anda adalah memperkuat fondasi keuangan dan memastikan dana yang dipakai benar-benar tersedia. "))+
+    "Profil indikatif adalah batas risiko, bukan kewajiban untuk mulai berinvestasi. Evaluasi kembali hasil ini ketika kondisi atau tujuan Anda berubah.";
+  result.innerHTML=
+    `<div class="eyebrow" style="color:var(--blue-d)">HASIL ASSESSMENT</div><h2>Profil Investor (indikatif)</h2>`+
+    `<div class="row"><span>Financial Health</span><span class="badge ${BF[r.fh]}">${FH[r.fh]}</span></div>`+
+    `<div class="row"><span>Risk Tolerance</span><span class="badge ${BL[r.rec.tol]}">${LV[r.rec.tol]}</span></div>`+
+    `<div class="row"><span>Risk Capacity</span><span class="badge ${BL[r.rec.cap]}">${LV[r.rec.cap]}</span></div><hr>`+
+    `<p class="lab">Risk Profile</p><p class="big">${PROF[r.rec.prof]}</p><p>${profSub}</p><hr>`+
+    `<p class="lab">Investment Readiness</p><p class="big c${r.fh}">${rd[0]}</p><p>${rd[1]}</p>`+
+    (r.review?`<div class="review"><b>Perlu review.</b> Warna Financial Health dan kapasitas risiko Anda tampak berbeda. Ini bukan berarti hasilnya salah. Periksa penyebab warna, dampak kerugian, kecukupan dana, dan tenggat sebelum menyimpulkan.</div>`:"")+
+    `<hr><h3>Pengalaman dan pengetahuan</h3>`+
+    `<div class="row"><span>Investment Experience</span><span class="badge bn">${EXP[r.exp]}</span></div>`+
+    `<div class="row"><span>Investment Knowledge</span><span class="badge bn">${r.know}/3 &middot; ${KN[r.know]}</span></div>`+
+    `<p>${KNT[r.know]}</p>`+
+    (r.concepts.length?`<p class="fine">Konsep yang perlu ditinjau:</p><ul class="list">${r.concepts.map(c=>`<li>${c}</li>`).join("")}</ul>`:"")+
+    `<p class="fine">Skor ${r.know}/3 hanya menunjukkan pemahaman tiga konsep yang diuji, bukan keahlian menyeluruh. Hasil ini membentuk materi edukasi dan tidak meningkatkan profil risiko.</p>`+
+    (r.notes.length?`<h3>Catatan untuk Anda</h3><ul class="list">${r.notes.map(n=>`<li>${n}</li>`).join("")}</ul>`:"")+
+    `<h3>Langkah berikutnya</h3><p>${next}</p><p>${feedback}</p><hr>`+
+    `<p class="fine">Hasil ini bersifat indikatif untuk edukasi, bukan rekomendasi membeli atau menjual produk tertentu, dan bukan nasihat investasi individual. Instrumen yang fluktuasinya rendah tetap memiliki risiko. Dana yang mungkin diperlukan mendadak sebaiknya tidak ditempatkan pada instrumen yang sulit dicairkan saat dibutuhkan.</p>`+
+    `<p class="fine">Terima kasih telah mengisi kuesioner. Mengenali kondisi keuangan dan karakteristik diri adalah langkah awal dalam mengambil keputusan investasi yang lebih tepat.</p>`+
+    `<p class="fine" id="rekapStatus" role="status"></p>`;
+  result.hidden=false;
+  sendRekap(r.rec);
+  result.focus();
+  result.scrollIntoView({behavior:"smooth",block:"start"});
+});
+/* Rekap panitia: hanya kategori hasil, tanpa jawaban per pertanyaan dan tanpa teks bebas. */
+let REKAP=false;
+const CID=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():(Math.random().toString(36).slice(2)+Date.now().toString(36));
+function sendRekap(rec){
+  if(!REKAP)return;
+  const el=document.getElementById("rekapStatus");
+  fetch("/api/investor/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({id:CID},rec))})
+    .then(res=>{if(!res.ok)throw new Error("gagal");if(el)el.textContent="Ringkasan hasil Anda sudah tercatat anonim di rekap panitia."})
+    .catch(()=>{if(el)el.textContent="Ringkasan hasil Anda belum tercatat di rekap panitia karena koneksi terputus. Tekan Kirim dan Lihat Hasil sekali lagi."});
+}
+fetch("/api/ping",{cache:"no-store"})
+  .then(res=>res.ok?res.json():Promise.reject())
+  .then(j=>{if(j&&j.ok){REKAP=true;document.getElementById("privacy").textContent="Kuesioner edukatif, bukan rekomendasi investasi dan bukan penilaian kinerja peserta. Form ini tidak meminta nama atau data pribadi. Jawaban per pertanyaan diproses di perangkat ini dan tidak disimpan. Yang dikirim ke panitia hanya ringkasan kategori hasil, tanpa nama, untuk rekap kelompok."}})
+  .catch(()=>{});
+build();
+</script>
+</body>
+</html>

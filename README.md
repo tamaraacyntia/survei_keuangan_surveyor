@@ -9,7 +9,20 @@ Yang disimpan di server hanya kode acak dan warna hasil. Tidak ada nama dan tida
 - `app.py` : server Flask (form, API, dashboard)
 - `public/index.html` : form survei (penilaian warna dihitung di perangkat peserta)
 - `public/dashboard.html` : halaman rekap panitia
+- `public/investor.html` : form Know Yourself as an Investor (20 pertanyaan, hasil dihitung di perangkat peserta)
+- `public/investor_dashboard.html` : rekap panitia untuk form investor
 - `wsgi_pythonanywhere.py` : contoh berkas WSGI untuk PythonAnywhere
+
+## Alamat
+
+| Halaman | Alamat |
+|---|---|
+| Survei Kebiasaan Keuangan | `/` |
+| Rekap survei keuangan | `/dashboard` |
+| Know Yourself as an Investor | `/investor` |
+| Rekap investor | `/investor/dashboard` |
+
+Kedua rekap memakai token yang sama dan disimpan di berkas terpisah (`hasil_rekap.json` dan `hasil_investor.json`). Kosongkan rekap masing-masing dari dashboard-nya.
 
 ## Token panitia
 
